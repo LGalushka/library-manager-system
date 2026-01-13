@@ -1,7 +1,7 @@
 // === Базовые интерфейсы ===
 /**
  * Базовый интерфейс для всех сущностей с ID
- * Любой объект в системе имеет уникальный идектификатоз
+ * Любой объект в системе имеет уникальный идектификатор
  */
 interface BaseLibrary {
   id: number;
@@ -14,20 +14,21 @@ interface BaseLibrary {
  * Описывает структуру данных книги
  */
 interface Book extends BaseLibrary {
-  title: string;
-  author: string;
-  ISBN: number;
-  yearPublish: number;
+  title: string;          //Название книги
+  author: string;         //Имя автора
+  ISBN: string;           //Международный стандартный книжный номер
+  yearPublish: number;    //Год издания
 }
 
 /**
  * Интерфейс автора
- * Описывает структуру данный об авторе
+ * Описывает структуру данныч об авторе
  */
 interface Author extends BaseLibrary {
-  name: string;
-  biography: string;
-  yearLife: number;
+  name: string;           //Имя автора
+  biography: string;      //Краткая биография
+  yearOfBirth: number;    //Год рождения
+  yearOfDeath?: number;   //необязательное, если автор жив
 }
 
 export type { BaseLibrary, Book, Author};
