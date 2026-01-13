@@ -35,5 +35,30 @@ interface Author extends BaseLibrary {
   yearOfDeath?: number;   //необязательное, если автор жив
 }
 
-export type { BaseLibrary, Book, Author};
 
+
+/**
+ * Интерфейс читателя библиотеки
+ */
+interface Member extends BaseLibrary {
+  name: string;                 //Имя читателя
+  email: string;                //Email
+  phone: string;                //Телефон
+  membershipNumber: string;     //Номер читательского билета
+  registrationDate: Date;       //Дата регистрации
+}
+
+/**
+ * Интерфейс выдачи книги
+ */
+
+interface Loan extends BaseLibrary {
+  bookId: number;               //ID книги
+  memberId: number;             // ID читателя
+  borrowDate: Date;             // Дата выдачи
+  dueDate: Date;                // Дата, когда нужно вернуть
+  returnDate?: Date;            // Дата возврата (необязательное)
+  isOverdue: boolean;           // Просрочена ли выдача
+}
+
+export type { BaseLibrary, Book, Author, Member, Loan };
