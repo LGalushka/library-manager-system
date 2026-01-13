@@ -1,3 +1,4 @@
+import { BookGenre, BookStatus } from "./library-enums.js";
 // === Базовые интерфейсы ===
 /**
  * Базовый интерфейс для всех сущностей с ID
@@ -12,12 +13,15 @@ interface BaseLibrary {
 /**
  * Интерфейс книги
  * Описывает структуру данных книги
+ * Обновленный интерфейс книги
  */
 interface Book extends BaseLibrary {
   title: string;          //Название книги
   author: string;         //Имя автора
   ISBN: string;           //Международный стандартный книжный номер
   yearPublish: number;    //Год издания
+  genre: BookGenre;       //Жанр книги (из enum)
+  status: BookStatus;     //Текущий статус (из enum)
 }
 
 /**
@@ -32,3 +36,4 @@ interface Author extends BaseLibrary {
 }
 
 export type { BaseLibrary, Book, Author};
+
