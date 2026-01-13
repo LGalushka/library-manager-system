@@ -126,12 +126,11 @@ class LibraryManager {
     : `📅 Осталось ${daysLeft} дней`;
 
     return `
-    📚 Книга: 
+    📚 Книга: "${book.title}"
     👤 Читатель: ${member.name}
     📆 Выдана: ${loan.borrowDate.toLocaleDateString('ru-RU')}
     📆 Вернуть до: ${loan.dueDate.toLocaleDateString('ru-RU')}
-    ${status}
-    `.trim();
+    ${status}`;
   }
 
   /**
